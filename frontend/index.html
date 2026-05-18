@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSD · Reglamento Interno y Guía de Trámites — Edición Oficial 2026</title>
+  <meta name="description" content="Portal oficial de la Superintendencia de Servicios Digitales. Reglamento Interno y Guía de Trámites, Edición Oficial 2026.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:  '#1B2845',
+            bord:  '#7A1F2B',
+            paper: '#FAFAF7',
+            line:  '#E5E1D6',
+            mute:  '#5B5E68'
+          },
+          fontFamily: {
+            sans:  ['Inter','system-ui','sans-serif'],
+            serif: ['"Source Serif 4"','Georgia','serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body { background: #FAFAF7; }
+    .chat { display: none; }
+    .chat.open { display: flex; }
+
+    .typing span {
+      width: 6px; height: 6px; background: #5B5E68; border-radius: 50%;
+      display: inline-block; margin: 0 2px; animation: b 1.2s infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: .15s; }
+    .typing span:nth-child(3) { animation-delay: .3s; }
+    @keyframes b {
+      0%, 80%, 100% { transform: translateY(0); opacity: .35; }
+      40% { transform: translateY(-3px); opacity: 1; }
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 2px solid #7A1F2B;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="font-sans text-gray-900">
+
+  <div class="h-1 bg-navy" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-line">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 64 64" class="w-11 h-11" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#1B2845"/>
+          <circle cx="32" cy="32" r="30" fill="none" stroke="#B8973F" stroke-width="1.5"/>
+          <polygon points="32,16 35,26 46,26 37,33 40,44 32,37 24,44 27,33 18,26 29,26" fill="#B8973F"/>
+          <text x="32" y="56" text-anchor="middle" font-family="Source Serif 4, Georgia, serif"
+                font-size="9" letter-spacing="2" fill="#B8973F">SSD</text>
+        </svg>
+        <div class="leading-tight">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-mute">Superintendencia de</p>
+          <p class="font-serif text-lg font-semibold text-navy">Servicios Digitales</p>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-7 text-sm" aria-label="Navegación principal">
+        <a href="#tramites" class="hover:text-bord">Trámites</a>
+        <a href="#consulta" class="hover:text-bord">Consultas</a>
+        <a href="#contacto" class="hover:text-bord">Contacto</a>
+        <a href="#" class="border border-navy text-navy px-3 py-1.5 hover:bg-navy hover:text-white transition text-xs uppercase tracking-wider">Descargar PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ADMIN (colapsable) -->
+  <details class="bg-paper border-b border-line">
+    <summary class="max-w-6xl mx-auto px-6 py-2 text-[11px] uppercase tracking-widest text-mute cursor-pointer hover:text-bord list-none">
+      ▸ Acceso administrativo
+    </summary>
+    <div class="max-w-6xl mx-auto px-6 py-3 flex flex-col md:flex-row gap-3 md:items-center">
+      <p class="text-sm text-mute flex-1">Cargue el PDF oficial para habilitar el asistente.</p>
+      <input type="file" id="pdfFile" accept="application/pdf" class="text-xs" aria-label="Documento PDF oficial">
+      <button onclick="uploadPDF()" class="bg-navy text-white text-xs uppercase tracking-wider px-4 py-2 hover:bg-bord transition">
+        Activar asistente
+      </button>
+    </div>
+  </details>
+
+  <!-- HERO -->
+  <section class="max-w-3xl mx-auto px-6 py-20 text-center">
+    <p class="text-xs uppercase tracking-[0.25em] text-mute mb-5">Documento oficial</p>
+    <h1 class="font-serif text-5xl md:text-6xl text-navy leading-tight">
+      Reglamento Interno<br>
+      <span class="text-mute">y Guía de Trámites</span>
+    </h1>
+    <p class="mt-6 text-lg text-mute max-w-xl mx-auto leading-relaxed">
+      Cuerpo normativo que regula los procedimientos y trámites ante la Superintendencia de Servicios Digitales.
+    </p>
+
+    <div class="mt-10 max-w-md mx-auto border-t border-b border-navy py-3 grid grid-cols-3 text-center text-xs uppercase tracking-widest text-navy">
+      <div>
+        <span class="block text-mute mb-1">Tomo</span>
+        <span class="text-base font-medium">I</span>
+      </div>
+      <div class="border-x border-line">
+        <span class="block text-mute mb-1">Número</span>
+        <span class="text-base font-medium">014</span>
+      </div>
+      <div>
+        <span class="block text-mute mb-1">Edición</span>
+        <span class="text-base font-medium">2026</span>
+      </div>
+    </div>
+    <p class="text-sm text-mute italic mt-3">Vigente desde el 1.° de enero de 2026</p>
+  </section>
+
+  <!-- TRÁMITES -->
+  <section id="tramites" class="max-w-6xl mx-auto px-6 py-16">
+    <div class="flex items-end justify-between flex-wrap gap-3 mb-8">
+      <h2 class="font-serif text-3xl text-navy">Guía de Trámites</h2>
+      <a href="#" class="text-sm text-navy underline underline-offset-4 hover:text-bord">Ver los 42 trámites</a>
+    </div>
+
+    <div class="border-y border-navy overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="text-left text-[11px] uppercase tracking-widest text-navy border-b border-navy">
+          <tr>
+            <th class="py-3 pr-4 w-16">N.°</th>
+            <th class="py-3 pr-4">Denominación</th>
+            <th class="py-3 pr-4 hidden md:table-cell w-32">Modalidad</th>
+            <th class="py-3 pr-4 hidden md:table-cell w-28">Plazo</th>
+            <th class="py-3 w-24">Arancel</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-line">
+          <tr class="hover:bg-paper">
+            <td class="py-4 pr-4 text-bord font-medium">T-01</td>
+            <td class="py-4 pr-4 font-serif text-base">Registro de prestador de servicios digitales</td>
+            <td class="py-4 pr-4 hidden md:table-cell"><span class="text-[11px] bg-green-50 text-green-700 border border-green-200 px-2 py-0.5">En línea</span></td>
+            <td class="py-4 pr-4 hidden md:table-cell">15 días háb.</td>
+            <td class="py-4 text-mute">Sin costo</td>
+          </tr>
+          <tr class="hover:bg-paper">
+            <td class="py-4 pr-4 text-bord font-medium">T-07</td>
+            <td class="py-4 pr-4 font-serif text-base">Denuncia por incumplimiento normativo</td>
+            <td class="py-4 pr-4 hidden md:table-cell"><span class="text-[11px] bg-green-50 text-green-700 border border-green-200 px-2 py-0.5">En línea</span></td>
+            <td class="py-4 pr-4 hidden md:table-cell">30 días háb.</td>
+            <td class="py-4 text-mute">Sin costo</td>
+          </tr>
+          <tr class="hover:bg-paper">
+            <td class="py-4 pr-4 text-bord font-medium">T-12</td>
+            <td class="py-4 pr-4 font-serif text-base">Acreditación de oficial de cumplimiento</td>
+            <td class="py-4 pr-4 hidden md:table-cell"><span class="text-[11px] bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5">Presencial</span></td>
+            <td class="py-4 pr-4 hidden md:table-cell">20 días háb.</td>
+            <td class="py-4 text-mute">Aplica</td>
+          </tr>
+          <tr class="hover:bg-paper">
+            <td class="py-4 pr-4 text-bord font-medium">T-18</td>
+            <td class="py-4 pr-4 font-serif text-base">Solicitud de información pública</td>
+            <td class="py-4 pr-4 hidden md:table-cell"><span class="text-[11px] bg-green-50 text-green-700 border border-green-200 px-2 py-0.5">En línea</span></td>
+            <td class="py-4 pr-4 hidden md:table-cell">10 días háb.</td>
+            <td class="py-4 text-mute">Sin costo</td>
+          </tr>
+          <tr class="hover:bg-paper">
+            <td class="py-4 pr-4 text-bord font-medium">T-23</td>
+            <td class="py-4 pr-4 font-serif text-base">Renovación de licencia operativa</td>
+            <td class="py-4 pr-4 hidden md:table-cell"><span class="text-[11px] bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5">Mixto</span></td>
+            <td class="py-4 pr-4 hidden md:table-cell">25 días háb.</td>
+            <td class="py-4 text-mute">Aplica</td>
+          </tr>
+          <tr class="hover:bg-paper">
+            <td class="py-4 pr-4 text-bord font-medium">T-35</td>
+            <td class="py-4 pr-4 font-serif text-base">Recurso de reconsideración</td>
+            <td class="py-4 pr-4 hidden md:table-cell"><span class="text-[11px] bg-green-50 text-green-700 border border-green-200 px-2 py-0.5">En línea</span></td>
+            <td class="py-4 pr-4 hidden md:table-cell">30 días háb.</td>
+            <td class="py-4 text-mute">Sin costo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CTA CONSULTA -->
+  <section id="consulta" class="bg-navy text-white">
+    <div class="max-w-3xl mx-auto px-6 py-16 text-center">
+      <h2 class="font-serif text-3xl md:text-4xl">¿Tienes una consulta sobre el reglamento?</h2>
+      <p class="mt-4 text-white/75">Nuestro asistente responde con base en el texto vigente de la Edición Oficial 2026.</p>
+      <button onclick="toggleChat()" class="mt-8 bg-white text-navy px-6 py-3 text-sm font-medium hover:bg-paper transition">
+        Abrir mesa de consulta
+      </button>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-6 text-sm">
+    <div>
+      <p class="text-[11px] uppercase tracking-widest text-bord mb-1">Sede</p>
+      <p class="font-serif text-base">Av. Reforma 1234, piso 8</p>
+      <p class="text-mute">Lun – Vie · 08:30 – 16:30</p>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-widest text-bord mb-1">Atención</p>
+      <p class="font-serif text-base">+00 800 SSD-2026</p>
+      <p class="text-mute">tramites@ssd.gob</p>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-widest text-bord mb-1">Notificaciones</p>
+      <p class="font-serif text-base">notificaciones@ssd.gob</p>
+      <p class="text-mute">Domicilio electrónico oficial</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white/70 text-xs">
+    <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between gap-2 uppercase tracking-widest">
+      <p>© 2026 Superintendencia de Servicios Digitales</p>
+      <p>Tomo I · N.° 014 · Edición Oficial</p>
+    </div>
+  </footer>
+
+  <!-- CHAT FLOTANTE -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button onclick="toggleChat()" aria-label="Abrir mesa de consulta"
+            class="bg-navy text-white pl-4 pr-5 py-3 shadow-xl hover:bg-bord transition flex items-center gap-2">
+      <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+      <span class="text-sm font-medium">Asistente SSD</span>
+    </button>
+
+    <div id="chatWindow" class="chat absolute bottom-16 right-0 w-[360px] h-[500px] bg-white border border-line shadow-2xl flex-col overflow-hidden">
+      <div class="bg-navy text-white px-4 py-3 flex items-center gap-2">
+        <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+        <p class="text-sm font-medium flex-1">Asistente SSD · Edición 2026</p>
+        <button onclick="toggleChat()" aria-label="Cerrar" class="p-1 hover:bg-white/10">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="bg-paper border-b border-line px-4 py-2 text-[11px] italic text-mute">
+        Las respuestas tienen carácter informativo. No constituyen resolución oficial.
+      </div>
+
+      <div id="messages" class="flex-1 p-4 overflow-y-auto space-y-3 flex flex-col bg-paper text-sm">
+        <div class="bg-white border border-line px-4 py-3 max-w-[88%] font-serif text-base">
+          ¿Sobre qué artículo o trámite desea consultar?
+        </div>
+      </div>
+
+      <form onsubmit="event.preventDefault(); sendMessage();" class="p-3 border-t border-line flex gap-2 bg-white">
+        <label class="sr-only" for="userInput">Escriba su consulta</label>
+        <input id="userInput" type="text" placeholder="Escriba su consulta…" autocomplete="off"
+               class="flex-1 px-3 py-2 text-sm bg-paper border border-line outline-none focus:border-navy" />
+        <button type="submit" class="bg-bord text-white px-4 py-2 text-xs uppercase tracking-wider hover:bg-navy transition">
+          Elevar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API = 'http://127.0.0.1:8000';
+
+    function toggleChat() {
+      const w = document.getElementById('chatWindow');
+      w.classList.toggle('open');
+      if (w.classList.contains('open')) {
+        setTimeout(() => document.getElementById('userInput').focus(), 100);
+      }
+    }
+
+    function append(text, role) {
+      const m = document.getElementById('messages');
+      const d = document.createElement('div');
+      if (role === 'user') {
+        d.className = 'bg-navy text-white px-4 py-3 self-end max-w-[88%] ml-auto text-sm';
+      } else if (role === 'error') {
+        d.className = 'text-bord text-xs italic self-center';
+      } else {
+        d.className = 'bg-white border border-line px-4 py-3 max-w-[88%] font-serif text-base';
+      }
+      d.textContent = text;
+      m.appendChild(d);
+      m.scrollTop = m.scrollHeight;
+    }
+
+    function typing(on) {
+      const m = document.getElementById('messages');
+      if (on) {
+        const t = document.createElement('div');
+        t.id = 'typing';
+        t.className = 'bg-white border border-line px-4 py-3 max-w-[70px] typing';
+        t.innerHTML = '<span></span><span></span><span></span>';
+        m.appendChild(t);
+        m.scrollTop = m.scrollHeight;
+      } else {
+        document.getElementById('typing')?.remove();
+      }
+    }
+
+    async function uploadPDF() {
+      const f = document.getElementById('pdfFile');
+      if (!f.files[0]) return alert('Seleccione el PDF.');
+      const fd = new FormData();
+      fd.append('file', f.files[0]);
+      try {
+        const r = await fetch(`${API}/upload`, { method: 'POST', body: fd });
+        const d = await r.json();
+        alert('Asistente activado: ' + (d.message ?? 'OK'));
+      } catch {
+        alert('Error de conexión con el backend.');
+      }
+    }
+
+    async function sendMessage() {
+      const i = document.getElementById('userInput');
+      const q = i.value.trim();
+      if (!q) return;
+      append(q, 'user');
+      i.value = '';
+      typing(true);
+
+      const fd = new FormData();
+      fd.append('question', q);
+      try {
+        const r = await fetch(`${API}/ask`, { method: 'POST', body: fd });
+        const d = await r.json();
+        typing(false);
+        append(d.answer ?? 'Sin respuesta.', 'agent');
+      } catch {
+        typing(false);
+        append('No fue posible contactar al asistente.', 'error');
+      }
+    }
+  </script>
+</body>
+</html>
